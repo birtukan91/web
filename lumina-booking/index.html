@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Dental Studio — Modern Online Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Enable Dark Mode via Class -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .service-card { transition: all 0.25s ease; }
+        .service-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white antialiased selection:bg-teal-600 selection:text-white transition-colors duration-300">
+
+    <!-- Top Info Bar -->
+    <div class="bg-teal-900 dark:bg-slate-900 text-teal-50 text-xs py-2.5 px-6 border-b border-transparent dark:border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span>📍 450 Park Avenue, New York, NY</span>
+                <span class="hidden sm:inline">•</span>
+                <span class="hidden sm:inline">🕒 Mon – Sat: 8:00 AM – 7:00 PM</span>
+            </div>
+            <div class="font-medium">
+                📞 Emergency Line: <a href="tel:+18005550199" class="underline hover:text-white">(800) 555-0199</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar with Dark/Light Mode Toggle -->
+    <nav class="sticky top-0 w-full z-40 backdrop-blur-md bg-white/90 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-xl shadow-md shadow-teal-600/20">✦</div>
+                <div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Lumina</span>
+                    <span class="block text-[10px] uppercase tracking-widest text-teal-600 dark:text-teal-400 font-semibold -mt-1">Dental Studio</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#services" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Treatments & Pricing</a>
+                <a href="#doctors" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Our Specialists</a>
+                <a href="#booking" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Online Booking</a>
+                <a href="#results" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Smile Results</a>
+            </div>
+            
+            <!-- Right Actions: Theme Toggle + Book Button -->
+            <div class="flex items-center gap-3">
+                <!-- NEW: Dark / Light Mode Toggle Button -->
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 transition">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text" class="hidden sm:inline">Dark</span>
+                </button>
+
+                <a href="#booking" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition shadow-lg shadow-teal-600/25">
+                    Book Visit
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-6">
+                    <span>⭐ 4.9/5 Rating</span>
+                    <span>•</span>
+                    <span>1,400+ Happy Patients</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-6">
+                    Luxury dental care, <span class="text-teal-600 dark:text-teal-400">booked in 60 seconds.</span>
+                </h1>
+                <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed">
+                    No phone calls or waiting rooms. Choose your treatment, pick your preferred specialist, and lock in your appointment time online instantly.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#booking" class="bg-teal-600 hover:bg-teal-700 text-white px-7 py-4 rounded-2xl font-semibold transition shadow-xl shadow-teal-600/20">
+                        Schedule Visit Online →
+                    </a>
+                    <a href="#services" class="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 px-6 py-4 rounded-2xl font-semibold transition">
+                        View Price List
+                    </a>
+                </div>
+                <div class="mt-10 grid grid-cols-3 gap-4 pt-8 border-t border-slate-200/80 dark:border-slate-800">
+                    <div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">0%</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Financing Available</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">15 min</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Avg. Wait Time</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-slate-900 dark:text-white">100%</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Digital X-Rays</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image + Floating Live Status Card -->
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" 
+                     alt="Modern Dental Clinic" 
+                     class="rounded-3xl shadow-2xl object-cover h-[460px] w-full border border-slate-200 dark:border-slate-800">
+                
+                <!-- Floating Card -->
+                <div class="absolute -bottom-6 -left-4 md:-left-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-xs">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Instant Availability</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-white">Next open slot: Today at 2:30 PM</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">With Dr. Sarah Jenkins (Cosmetic Specialist)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Services & Pricing Filter -->
+    <section id="services" class="py-20 px-6 bg-white dark:bg-slate-900/60 border-y border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Transparent Pricing</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">Select a Treatment to Book</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Filter by category below. Clicking "Select & Book" will automatically load the treatment into your appointment scheduler.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button onclick="filterServices('all', this)" class="filter-btn bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">
+                    All Treatments
+                </button>
+                <button onclick="filterServices('cosmetic', this)" class="filter-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-5 py-2.5 rounded-full text-sm font-semibold transition">
+                    ✨ Cosmetic
+                </button>
+                <button onclick="filterServices('general', this)" class="filter-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-5 py-2.5 rounded-full text-sm font-semibold transition">
+                    🦷 General Care
+                </button>
+                <button onclick="filterServices('emergency', this)" class="filter-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-5 py-2.5 rounded-full text-sm font-semibold transition">
+                    🚨 Emergency
+                </button>
+            </div>
+
+            <!-- Services Grid -->
+            <div id="services-grid" class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div data-category="cosmetic" class="service-card bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 px-3 py-1 rounded-full">Cosmetic</span>
+                            <span class="text-2xl font-bold text-slate-900 dark:text-white">$199</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Laser Teeth Whitening</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Brighten your smile by up to 8 shades in a single pain-free 45-minute session.</p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Laser Teeth Whitening', '$199', '45 mins')" class="w-full bg-white dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 hover:text-white text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        Select & Book →
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div data-category="general" class="service-card bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full">General Care</span>
+                            <span class="text-2xl font-bold text-slate-900 dark:text-white">$120</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Comprehensive Exam & Cleaning</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Includes 3D digital X-rays, ultrasonic plaque removal, and gum health evaluation.</p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Comprehensive Exam & Cleaning', '$120', '60 mins')" class="w-full bg-white dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 hover:text-white text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        Select & Book →
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div data-category="cosmetic" class="service-card bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 px-3 py-1 rounded-full">Cosmetic</span>
+                            <span class="text-2xl font-bold text-slate-900 dark:text-white">$95</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Invisalign 3D Smile Scan</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">See a digital preview of your straight smile before starting clear aligner therapy.</p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Invisalign 3D Smile Scan', '$95', '30 mins')" class="w-full bg-white dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 hover:text-white text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        Select & Book →
+                    </button>
+                </div>
+
+                <!-- Card 4 -->
+                <div data-category="emergency" class="service-card bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 px-3 py-1 rounded-full">Emergency</span>
+                            <span class="text-2xl font-bold text-slate-900 dark:text-white">$150</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Same-Day Pain Relief Visit</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Immediate diagnosis and relief for toothaches, broken crowns, or sudden swelling.</p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Same-Day Pain Relief Visit', '$150', '45 mins')" class="w-full bg-white dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 hover:text-white text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        Select & Book →
+                    </button>
+                </div>
+
+                <!-- Card 5 -->
+                <div data-category="cosmetic" class="service-card bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 px-3 py-1 rounded-full">Cosmetic</span>
+                            <span class="text-2xl font-bold text-slate-900 dark:text-white">Free</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Porcelain Veneers Consult</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">1-on-1 smile design session with our master cosmetic dentist for custom veneers.</p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Porcelain Veneers Consult', 'Free', '30 mins')" class="w-full bg-white dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 hover:text-white text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        Select & Book →
+                    </button>
+                </div>
+
+                <!-- Card 6 -->
+                <div data-category="general" class="service-card bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full">General Care</span>
+                            <span class="text-2xl font-bold text-slate-900 dark:text-white">$210</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Dental Implant Consultation</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Full 3D CT scan and permanent tooth replacement plan with our surgical team.</p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Dental Implant Consultation', '$210', '60 mins')" class="w-full bg-white dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 hover:text-white text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        Select & Book →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Booking Engine -->
+    <section id="booking" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Instant Scheduler</span>
+            <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-3">Book Your Appointment</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm">Customize your visit below and receive an instant confirmation pass.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Column: Interactive Steps (7 cols) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm space-y-8 transition-colors duration-300">
+                
+                <!-- Step 1: Select Service -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">Step 1 • Choose Treatment</label>
+                    <select id="service-select" onchange="handleDropdownChange()" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-teal-600">
+                        <option value="Laser Teeth Whitening|$199|45 mins">Laser Teeth Whitening — $199 (45 mins)</option>
+                        <option value="Comprehensive Exam & Cleaning|$120|60 mins">Comprehensive Exam & Cleaning — $120 (60 mins)</option>
+                        <option value="Invisalign 3D Smile Scan|$95|30 mins">Invisalign 3D Smile Scan — $95 (30 mins)</option>
+                        <option value="Same-Day Pain Relief Visit|$150|45 mins">Same-Day Pain Relief Visit — $150 (45 mins)</option>
+                        <option value="Porcelain Veneers Consult|Free|30 mins">Porcelain Veneers Consult — Free (30 mins)</option>
+                        <option value="Dental Implant Consultation|$210|60 mins">Dental Implant Consultation — $210 (60 mins)</option>
+                    </select>
+                </div>
+
+                <!-- Step 2: Select Specialist -->
+                <div id="doctors">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-3">Step 2 • Choose Specialist</label>
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <div onclick="selectDoctor('Dr. Sarah Jenkins', 'Cosmetic Dentist', this)" class="doctor-card cursor-pointer border-2 border-teal-600 bg-teal-50/40 dark:bg-teal-950/40 rounded-2xl p-3.5 flex items-center gap-3 transition">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80" class="w-12 h-12 rounded-full object-cover shrink-0">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Dr. Sarah</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Cosmetic</div>
+                            </div>
+                        </div>
+
+                        <div onclick="selectDoctor('Dr. Marcus Vance', 'Implant Surgeon', this)" class="doctor-card cursor-pointer border border-slate-200 dark:border-slate-700 hover:border-slate-300 rounded-2xl p-3.5 flex items-center gap-3 transition">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80" class="w-12 h-12 rounded-full object-cover shrink-0">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Dr. Marcus</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Surgery</div>
+                            </div>
+                        </div>
+
+                        <div onclick="selectDoctor('Dr. Elena Rostova', 'Orthodontist', this)" class="doctor-card cursor-pointer border border-slate-200 dark:border-slate-700 hover:border-slate-300 rounded-2xl p-3.5 flex items-center gap-3 transition">
+                            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=200&q=80" class="w-12 h-12 rounded-full object-cover shrink-0">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Dr. Elena</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Invisalign</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Select Date & Time -->
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">Step 3 • Preferred Date</label>
+                        <input type="date" id="booking-date" onchange="updateDateDisplay(this.value)" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-teal-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">Step 4 • Available Time Slots</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="selectTime('09:30 AM', this)" class="time-btn bg-teal-600 text-white py-2.5 rounded-xl text-xs font-semibold transition">09:30 AM</button>
+                            <button type="button" onclick="selectTime('11:00 AM', this)" class="time-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 py-2.5 rounded-xl text-xs font-semibold transition">11:00 AM</button>
+                            <button type="button" onclick="selectTime('02:30 PM', this)" class="time-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 py-2.5 rounded-xl text-xs font-semibold transition">02:30 PM</button>
+                            <button type="button" onclick="selectTime('04:15 PM', this)" class="time-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 py-2.5 rounded-xl text-xs font-semibold transition">04:15 PM</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Live Summary & Patient Checkout (5 cols) -->
+            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+                <!-- Booking Form View -->
+                <div id="booking-form-view">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold">Appointment Summary</h3>
+                            <p class="text-xs text-slate-400">Live preview of your reservation</p>
+                        </div>
+                        <span id="summary-price" class="text-2xl font-bold text-teal-400">$199</span>
+                    </div>
+
+                    <!-- Dynamic Summary Details -->
+                    <div class="bg-slate-800/80 border border-white/10 rounded-2xl p-4 space-y-3 text-sm mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Treatment:</span>
+                            <span id="summary-service" class="font-semibold text-right">Laser Teeth Whitening</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Specialist:</span>
+                            <span id="summary-doctor" class="font-semibold">Dr. Sarah Jenkins</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Date & Time:</span>
+                            <span class="font-semibold text-teal-300"><span id="summary-date">Tomorrow</span> at <span id="summary-time">09:30 AM</span></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Duration:</span>
+                            <span id="summary-duration" class="text-slate-300">45 mins</span>
+                        </div>
+                    </div>
+
+                                      <!-- Patient Details Form -->
+                    <form id="patient-form" onsubmit="confirmBooking(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Patient Full Name *</label>
+                            <input type="text" id="patient-name" name="name" required placeholder="e.g. Michael Scott" class="w-full bg-slate-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1">Phone <span class="text-teal-400">(or Email)</span></label>
+                                <input type="tel" id="patient-phone" name="phone" placeholder="(555) 234-5678" class="w-full bg-slate-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1">Email <span class="text-teal-400">(or Phone)</span></label>
+                                <input type="text" id="patient-email" name="email" placeholder="you@email.com" class="w-full bg-slate-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                            </div>
+                        </div>
+                        <!-- ስልክም ኢሜይልም ካልተሞላ የሚወጣ የማስጠንቀቂያ ጽሁፍ -->
+                        <p id="contact-error" class="hidden text-xs text-rose-400 font-medium text-center">⚠️ Please enter either your Phone Number or Email Address.</p>
+
+                        <button type="submit" onclick="confirmBooking(event)" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-teal-500/20 mt-2">
+                            Confirm Appointment ✓
+                        </button>
+                        <p class="text-[11px] text-center text-slate-400">No prepayment required. Free cancellation up to 24h before visit.</p>
+                    </form>
+   
+                </div>
+
+                <!-- Confirmed Appointment Pass View -->
+                <div id="booking-success-view" class="hidden text-center py-6">
+                    <div class="w-16 h-16 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-3xl mx-auto mb-4 border border-teal-500/30">✓</div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Booking Confirmed</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">We'll see you soon, <span id="confirmed-name">Patient</span>!</h3>
+                    <p class="text-xs text-slate-400 mb-6">An SMS & calendar invite has been sent to your phone and email.</p>
+
+                    <div class="bg-slate-950 border border-white/10 rounded-2xl p-5 text-left text-xs space-y-2.5 mb-6">
+                        <div class="flex justify-between border-b border-white/10 pb-2">
+                            <span class="text-slate-400">Booking Reference:</span>
+                            <span id="booking-ref" class="font-mono font-bold text-teal-400">#LUM-8492</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Service:</span>
+                            <span id="ticket-service" class="font-semibold">Laser Teeth Whitening</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Doctor:</span>
+                            <span id="ticket-doctor" class="font-semibold">Dr. Sarah Jenkins</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">When:</span>
+                            <span id="ticket-datetime" class="font-semibold text-teal-300">Tomorrow at 09:30 AM</span>
+                        </div>
+                    </div>
+
+                    <button onclick="resetBooking()" class="text-xs text-slate-300 hover:text-white underline">
+                        ← Book another appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Before & After Smile Results + Patient Reviews -->
+    <section id="results" class="py-20 px-6 bg-white dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Real Smile Results</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-3">Drag the Slider to See the Difference</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">See how our 45-minute Laser Teeth Whitening transforms smiles instantly.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left: Interactive Before/After Teeth Smile Slider (6 cols) -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 select-none h-[380px] sm:h-[420px]">
+                        
+                        <!-- AFTER Image (Bright White Teeth Smile) -->
+                        <img src="images2.jpg" class="w-100 h-100 rectangle-full object-cover">
+                             alt="After Whitening" 
+                             class="absolute inset-0 w-full h-full object-cover object-center brightness-105 contrast-105">
+                        <span class="absolute top-4 right-4 bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10">
+                            AFTER (8 Shades Whiter)
+                        </span>
+
+                        <!-- BEFORE Image (Stained/Yellowish Teeth Filter Layer) -->
+                        <img id="before-image" 
+                        <img src="images2.jpg" class="w-100 h-100 rectangle-full object-cover">
+                             alt="Before Whitening" 
+                             style="clip-path: inset(0 50% 0 0); filter: sepia(0.55) brightness(0.92) contrast(0.95);"
+                             class="absolute inset-0 w-full h-full object-cover object-center">
+                        <span class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10">
+                            BEFORE
+                        </span>
+
+                        <!-- Vertical Divider Line & Handle -->
+                        <div id="slider-line" style="left: 50%;" class="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.5)] pointer-events-none z-20">
+                            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-teal-600 shadow-xl flex items-center justify-center font-bold text-sm border-2 border-teal-600">
+                                ↔
+                            </div>
+                        </div>
+
+                        <!-- Invisible Range Input that controls the slider -->
+                        <input type="range" min="5" max="95" value="50" 
+                               oninput="moveBeforeAfterSlider(this.value)"
+                               class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30">
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-3">👆 Drag the circle left and right to compare Before & After</p>
+                </div>
+
+                <!-- Right: Verified Patient Reviews (6 cols) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Review 1 -->
+                    <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="text-amber-400 text-sm">★★★★★</div>
+                            <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full">✓ Verified Patient</span>
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-4">
+                            "I booked my Laser Teeth Whitening online in literally 45 seconds. Zero wait time when I arrived, and Dr. Sarah made my teeth look incredible for my wedding!"
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Jessica Miller</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Laser Teeth Whitening • 2 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="text-amber-400 text-sm">★★★★★</div>
+                            <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full">✓ Verified Patient</span>
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-4">
+                            "I had a sudden toothache on a Friday afternoon. Used their emergency booking filter, got a 2:30 PM slot the same day, and was pain-free within an hour."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">David Chen</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Same-Day Pain Relief • 1 week ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-10 text-center text-sm text-slate-500 transition-colors duration-300">
+        <p>© <span id="current-year">2026</span> Lumina Dental Studio NY. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+        <script>
+        // Set default date to tomorrow
+        const dateInput = document.getElementById('booking-date');
+        if (dateInput) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.valueAsDate = tomorrow;
+        }
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.innerText = new Date().getFullYear();
+
+        // Dark / Light Mode Toggle Function
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+            const textEl = document.getElementById('theme-text');
+
+            htmlEl.classList.toggle('dark');
+
+            if (htmlEl.classList.contains('dark')) {
+                if (iconEl) iconEl.innerText = '☀️';
+                if (textEl) textEl.innerText = 'Light';
+            } else {
+                if (iconEl) iconEl.innerText = '🌙';
+                if (textEl) textEl.innerText = 'Dark';
+            }
+        }
+
+        // 1. Filter Services by Category
+        function filterServices(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-5 py-2.5 rounded-full text-sm font-semibold transition";
+            });
+            btnElement.className = "filter-btn bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition";
+
+            document.querySelectorAll('.service-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('flex');
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('flex');
+                }
+            });
+        }
+
+        // 2. Select Service from Pricing Card & Scroll to Booking
+        function selectServiceAndScroll(serviceName, price, duration) {
+            const selectEl = document.getElementById('service-select');
+            if (selectEl) {
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value.startsWith(serviceName)) {
+                        selectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            updateSummaryService(serviceName, price, duration);
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Handle Dropdown Service Change
+        function handleDropdownChange() {
+            const val = document.getElementById('service-select').value;
+            const [name, price, duration] = val.split('|');
+            updateSummaryService(name, price, duration);
+        }
+
+        function updateSummaryService(name, price, duration) {
+            document.getElementById('summary-service').innerText = name;
+            document.getElementById('summary-price').innerText = price;
+            document.getElementById('summary-duration').innerText = duration;
+        }
+
+        // 4. Select Specialist Doctor
+        function selectDoctor(docName, specialty, cardElement) {
+            document.querySelectorAll('.doctor-card').forEach(card => {
+                card.className = "doctor-card cursor-pointer border border-slate-200 dark:border-slate-700 hover:border-slate-300 rounded-2xl p-3.5 flex items-center gap-3 transition";
+            });
+            cardElement.className = "doctor-card cursor-pointer border-2 border-teal-600 bg-teal-50/40 dark:bg-teal-950/40 rounded-2xl p-3.5 flex items-center gap-3 transition";
+            document.getElementById('summary-doctor').innerText = docName;
+        }
+
+        // 5. Select Time Slot
+        function selectTime(timeStr, btnElement) {
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.className = "time-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 py-2.5 rounded-xl text-xs font-semibold transition";
+            });
+            btnElement.className = "time-btn bg-teal-600 text-white py-2.5 rounded-xl text-xs font-semibold transition";
+            document.getElementById('summary-time').innerText = timeStr;
+        }
+
+        // 6. Update Date Display
+        function updateDateDisplay(dateVal) {
+            if (!dateVal) return;
+            const formatted = new Date(dateVal).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            document.getElementById('summary-date').innerText = formatted;
+        }
+
+        // 7. Confirm Booking & Generate Ticket Pass (Phone OR Email works!)
+        function confirmBooking(event) {
+            if (event) event.preventDefault();
+            
+            const nameInput = document.getElementById('patient-name');
+            const phoneInput = document.getElementById('patient-phone');
+            const emailInput = document.getElementById('patient-email');
+            const errorMsg = document.getElementById('contact-error');
+
+            const patientName = nameInput ? nameInput.value.trim() : '';
+            const patientPhone = phoneInput ? phoneInput.value.trim() : '';
+            const patientEmail = emailInput ? emailInput.value.trim() : '';
+
+            // ስም ካልተጻፈ ስሙ ላይ እንዲጽፍ ጠቁመው
+            if (!patientName) {
+                if (nameInput) nameInput.focus();
+                return;
+            }
+
+            // ስልክም ኢሜይልም ሁለቱም ባዶ ከሆኑ የማስጠንቀቂያ ጽሁፉን አሳይ
+            if (!patientPhone && !patientEmail) {
+                if (errorMsg) errorMsg.classList.remove('hidden');
+                if (phoneInput) phoneInput.focus();
+                return;
+            }
+
+            if (errorMsg) errorMsg.classList.add('hidden');
+
+            const randomRef = '#LUM-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('confirmed-name').innerText = patientName.split(' ')[0];
+            document.getElementById('booking-ref').innerText = randomRef;
+            document.getElementById('ticket-service').innerText = document.getElementById('summary-service').innerText;
+            document.getElementById('ticket-doctor').innerText = document.getElementById('summary-doctor').innerText;
+            document.getElementById('ticket-datetime').innerText = 
+                document.getElementById('summary-date').innerText + ' at ' + document.getElementById('summary-time').innerText;
+
+            document.getElementById('booking-form-view').classList.add('hidden');
+            document.getElementById('booking-success-view').classList.remove('hidden');
+        }
+
+        function resetBooking() {
+            document.getElementById('booking-form-view').classList.remove('hidden');
+            document.getElementById('booking-success-view').classList.add('hidden');
+        }
+
+        // 8. Interactive Before & After Image Slider Logic
+        function moveBeforeAfterSlider(val) {
+            const beforeImg = document.getElementById('before-image');
+            const sliderLine = document.getElementById('slider-line');
+            if (beforeImg) beforeImg.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+            if (sliderLine) sliderLine.style.left = `${val}%`;
+        }
+    </script>
+</body>
+</html>
