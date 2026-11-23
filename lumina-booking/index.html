@@ -427,8 +427,11 @@
                 <div class="lg:col-span-6">
                     <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 select-none h-[380px] sm:h-[420px]">
                         
-                        <!-- AFTER Image (Bright White Teeth Smile) -->
-                        <img src="images2.jpg" class="w-100 h-100 rectangle-full object-cover">
+            
+        
+                        
+                              <!-- AFTER Image (Bright White Teeth Smile) -->
+                        <img src="images2.jpg" 
                              alt="After Whitening" 
                              class="absolute inset-0 w-full h-full object-cover object-center brightness-105 contrast-105">
                         <span class="absolute top-4 right-4 bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10">
@@ -437,7 +440,7 @@
 
                         <!-- BEFORE Image (Stained/Yellowish Teeth Filter Layer) -->
                         <img id="before-image" 
-                        <img src="images2.jpg" class="w-100 h-100 rectangle-full object-cover">
+                             src="images2.jpg" 
                              alt="Before Whitening" 
                              style="clip-path: inset(0 50% 0 0); filter: sepia(0.55) brightness(0.92) contrast(0.95);"
                              class="absolute inset-0 w-full h-full object-cover object-center">
@@ -608,7 +611,8 @@
         }
 
         // 7. Confirm Booking & Generate Ticket Pass (Phone OR Email works!)
-        function confirmBooking(event) {
+               // 7. Lumina Booking: Real Validation (Name, 10-Digit Phone, Valid Email) + Formspree Backend
+        async function confirmBooking(event) {
             if (event) event.preventDefault();
             
             const nameInput = document.getElementById('patient-name');
@@ -620,34 +624,84 @@
             const patientPhone = phoneInput ? phoneInput.value.trim() : '';
             const patientEmail = emailInput ? emailInput.value.trim() : '';
 
-            // ስም ካልተጻፈ ስሙ ላይ እንዲጽፍ ጠቁመው
-            if (!patientName) {
-                if (nameInput) nameInput.focus();
+            function showError(msg) {
+                if (errorMsg) {
+                    errorMsg.innerText = msg;
+                    errorMsg.classList.remove('hidden');
+                } else {
+                    alert(msg);
+                }
+            }
+
+            // 1. ስም ቢያንስ 3 ፊደል መሆኑን እና ቁጥር አለመሆኑን ፈትሽ
+            if (patientName.length < 3 || /\d/.test(patientName)) {
+                showError("❌ Invalid Name: Please enter your real full name (letters only).");
+                nameInput.focus();
                 return;
             }
 
-            // ስልክም ኢሜይልም ሁለቱም ባዶ ከሆኑ የማስጠንቀቂያ ጽሁፉን አሳይ
+            // 2. ስልክም ኢሜይልም ባዶ ከሆኑ ከልክል
             if (!patientPhone && !patientEmail) {
-                if (errorMsg) errorMsg.classList.remove('hidden');
-                if (phoneInput) phoneInput.focus();
+                showError("⚠️ Please provide either a valid Phone Number or Email Address.");
+                phoneInput.focus();
                 return;
+            }
+
+            // 3. ስልክ ተጽፎ ከሆነ፣ ቢያንስ 10 ቁጥሮች እንዳሉት ፈትሽ (ለምሳሌ 123 ብቻ ካለ Error በል!)
+            if (patientPhone) {
+                const digitsOnly = patientPhone.replace(/\D/g, '');
+                if (digitsOnly.length < 10 || digitsOnly.length > 15 || /[a-zA-Z]/.test(patientPhone)) {
+                    showError("❌ Invalid Phone Number: Must contain at least 10 digits (e.g. 555-234-5678).");
+                    phoneInput.focus();
+                    return;
+                }
+            }
+
+            // 4. ኢሜይል ተጽፎ ከሆነ፣ እውነተኛ ኢሜይል መሆኑን ፈትሽ
+            if (patientEmail) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+                if (!emailRegex.test(patientEmail)) {
+                    showError("❌ Invalid Email Address: Please enter a real email (e.g. name@gmail.com).");
+                    emailInput.focus();
+                    return;
+                }
             }
 
             if (errorMsg) errorMsg.classList.add('hidden');
 
             const randomRef = '#LUM-' + Math.floor(1000 + Math.random() * 9000);
+            const service = document.getElementById('summary-service').innerText;
+            const doctor = document.getElementById('summary-doctor').innerText;
+            const dateTime = document.getElementById('summary-date').innerText + ' at ' + document.getElementById('summary-time').innerText;
+
+            // ወደ Formspree Backend ላክ
+            try {
+                // 👇 እዚህ ጋር የFormspree ሊንክህን አስገባ!
+                await fetch("https://formspree.io/f/mrpqyzge", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        project: "Lumina Dental Appointment",
+                        booking_ref: randomRef,
+                        patient_name: patientName,
+                        phone: patientPhone || "Not provided",
+                        email: patientEmail || "Not provided",
+                        treatment: service,
+                        specialist: doctor,
+                        appointment_time: dateTime
+                    })
+                });
+            } catch (e) {}
 
             document.getElementById('confirmed-name').innerText = patientName.split(' ')[0];
             document.getElementById('booking-ref').innerText = randomRef;
-            document.getElementById('ticket-service').innerText = document.getElementById('summary-service').innerText;
-            document.getElementById('ticket-doctor').innerText = document.getElementById('summary-doctor').innerText;
-            document.getElementById('ticket-datetime').innerText = 
-                document.getElementById('summary-date').innerText + ' at ' + document.getElementById('summary-time').innerText;
+            document.getElementById('ticket-service').innerText = service;
+            document.getElementById('ticket-doctor').innerText = doctor;
+            document.getElementById('ticket-datetime').innerText = dateTime;
 
             document.getElementById('booking-form-view').classList.add('hidden');
             document.getElementById('booking-success-view').classList.remove('hidden');
         }
-
         function resetBooking() {
             document.getElementById('booking-form-view').classList.remove('hidden');
             document.getElementById('booking-success-view').classList.add('hidden');
